@@ -69,17 +69,35 @@ const parseDocs = async (link) => {
         ? docs_script.slice(delim.length)
         : docs_script;
     })
-    .map((str) => JSON.parse(str));
-
-  let docs_text = '';
-
-  for (const json_f of json_file) {
-    for (const key of json_f.chunk) {
-      if (key.hasOwnProperty('s')) {
-        docs_text += key.s + '\n';
+    .map((str) => {
+      return JSON.parse(str)['parts'].filter((key) => {
+        return key.hasOwnProperty('commands');
+      });
+    })
+    .map((js) => js[0]['commands'])
+    .map((js) => {
+      for (const obj in js) {
+        if (js[obj].hasOwnProperty('s')) {
+          return js[obj]['s'];
+        }
       }
-    }
-  }
+    });
+  // .map((str) => str['s']);
+
+  // .filter((js) => js);
+  // console.log(key);
+
+  let docs_text = json_file.join('\n');
+  // console.log(docs_text);
+  // console.log(json_file.length);
+
+  // for (const json_f of json_file) {
+  //   for (const key of json_f.chunk) {
+  //     if (key.hasOwnProperty('s')) {
+  //       docs_text += key.s + '\n';
+  //     }
+  //   }
+  // }
 
   // console.log(docs_text);
   if (docs_text === '') {
@@ -97,6 +115,8 @@ const parseDocs = async (link) => {
     const res = i.match(regexes);
     res && doc_text.push(res.join(' '));
   }
+
+  // console.log(doc_text);
 
   return doc_text;
 };

@@ -6,7 +6,6 @@ import config from './config.js';
 import logs from './logger.js';
 import methodOverride from 'method-override';
 
-
 const logger = logs('app');
 
 import routes from '../api/routes.js';
@@ -33,7 +32,6 @@ app.use(
 
 // Let you use HTTP verbs such as PUT or DELETE in places where the client doesn't support it
 app.use(methodOverride());
-
 
 // Middleware that transforms the raw string of request.body into JSON
 app.use(bodyParser.json());

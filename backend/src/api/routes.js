@@ -10,10 +10,12 @@ import {
 } from './components/parser/docs/docs-controller.js';
 import docsMakerRoute from './components/docs-maker/docs-maker-route.js';
 
+import csrfMiddleware from './middleware/csrfMiddleware.js';
+
 export default () => {
   const app = express.Router();
 
-  app.get('/csrf-token', async (req, res) => {
+  app.get('/csrf-token', csrfMiddleware, async (req, res) => {
     res.json({ csrfToken: req.cookies.csrf_token_client });
   });
 
